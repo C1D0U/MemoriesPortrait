@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memories Frame - A Journey Through Time</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Image Container -->
+    <div class="background-container">
+        <div class="background-slide active" style="background-image: url('img1.png');"></div>
+        <div class="background-slide" style="background-image: url('img2.png');"></div>
+        <div class="background-slide" style="background-image: url('img3.png');"></div>
+        <div class="background-slide" style="background-image: url('img4.png');"></div>
+        <div class="background-slide" style="background-image: url('img5.png');"></div>
+        <div class="background-slide" style="background-image: url('img6.png');"></div>
+        <div class="vignette-overlay"></div>
+    </div>
+
+    <!-- Main Content Overlay -->
+    <div class="content-overlay">
+        <!-- Header -->
+        <header class="frame-header">
+            <div class="header-content">
+                <h1 class="title">Cherished Moments</h1>
+                <p class="subtitle">A Collection of Beautiful Memories</p>
+            </div>
+            <div class="decorative-line"></div>
+        </header>
+
+        <!-- Center Frame Info -->
+        <div class="frame-info">
+            <div class="memory-counter">
+                <span class="current-number">01</span>
+                <span class="separator">/</span>
+                <span class="total-number">06</span>
+            </div>
+            <div class="memory-title" id="memoryTitle">Memory One</div>
+        </div>
+
+        <!-- Bottom Controls -->
+        <footer class="controls-section">
+            <div class="controls-container">
+                <!-- Navigation Controls -->
+                <div class="navigation-controls">
+                    <button class="nav-btn prev-btn" id="prevBtn" aria-label="Previous memory">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    
+                    <div class="progress-dots">
+                        <span class="dot active" data-index="0"></span>
+                        <span class="dot" data-index="1"></span>
+                        <span class="dot" data-index="2"></span>
+                        <span class="dot" data-index="3"></span>
+                        <span class="dot" data-index="4"></span>
+                        <span class="dot" data-index="5"></span>
+                    </div>
+                    
+                    <button class="nav-btn next-btn" id="nextBtn" aria-label="Next memory">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Music Controls -->
+                <div class="music-controls">
+                    <button class="music-btn" id="musicToggle" aria-label="Play music">
+                        <svg class="play-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg class="pause-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                            <rect x="6" y="4" width="4" height="16"/>
+                            <rect x="14" y="4" width="4" height="16"/>
+                        </svg>
+                    </button>
+                    
+                    <div class="music-info">
+                        <div class="song-title">Someone Like You</div>
+                        <div class="artist-name">Adele</div>
+                    </div>
+                    
+                    <div class="volume-control">
+                        <button class="volume-btn" id="volumeBtn" aria-label="Volume">
+                            <svg class="volume-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            </svg>
+                        </button>
+                        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+                    </div>
+                </div>
+
+                <!-- Auto-play Toggle -->
+                <div class="autoplay-control">
+                    <label class="autoplay-label">
+                        <input type="checkbox" id="autoplayToggle" checked>
+                        <span class="autoplay-text">Auto-play</span>
+                        <span class="toggle-switch"></span>
+                    </label>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="backgroundMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Loading Memories...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
